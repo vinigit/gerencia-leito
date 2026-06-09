@@ -1,0 +1,130 @@
+{
+  "_type": "export",
+  "__export_format": 4,
+  "__export_date": "2026-06-09T12:00:00.000Z",
+  "__export_source": "insomnia.desktop.app:v8",
+  "resources": [
+    {
+      "_id": "wrk_gerencia_leito",
+      "parentId": null,
+      "_type": "workspace",
+      "name": "Gerencia de Leitos",
+      "description": "API de gerenciamento de leitos (upflow)",
+      "scope": "collection"
+    },
+    {
+      "_id": "env_base",
+      "parentId": "wrk_gerencia_leito",
+      "_type": "environment",
+      "name": "Base Environment",
+      "data": {
+        "base_url": "http://localhost:8080"
+      },
+      "dataPropertyOrder": {
+        "&": ["base_url"]
+      },
+      "metaSortKey": 1
+    },
+    {
+      "_id": "fld_sucesso",
+      "parentId": "wrk_gerencia_leito",
+      "_type": "request_group",
+      "name": "Casos de sucesso",
+      "description": "As 6 operações da API no caminho feliz.",
+      "metaSortKey": -100
+    },
+
+    {
+      "_id": "req_s_listar",
+      "parentId": "fld_sucesso",
+      "_type": "request",
+      "name": "1. Listar leitos com status",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/leitos",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -100
+    },
+    {
+      "_id": "req_s_status",
+      "parentId": "fld_sucesso",
+      "_type": "request",
+      "name": "2. Status de ocupação de um leito",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/leitos/1",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -90
+    },
+    {
+      "_id": "req_s_ocupar_novo",
+      "parentId": "fld_sucesso",
+      "_type": "request",
+      "name": "3. Incluir paciente NOVO em leito livre",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/leitos/4/ocupacao",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Joao Pereira\",\n  \"cpf\": \"11122233396\"\n}"
+      },
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "metaSortKey": -80
+    },
+    {
+      "_id": "req_s_ocupar_existente",
+      "parentId": "fld_sucesso",
+      "_type": "request",
+      "name": "4. Incluir paciente EXISTENTE sem leito",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/leitos/3/ocupacao",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"nome\": \"Carla Dias\",\n  \"cpf\": \"39053344705\"\n}"
+      },
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "metaSortKey": -70
+    },
+    {
+      "_id": "req_s_leito_por_cpf",
+      "parentId": "fld_sucesso",
+      "_type": "request",
+      "name": "5. Descobrir leito do paciente por CPF",
+      "method": "GET",
+      "url": "{{ _.base_url }}/api/pacientes/52998224725/leito",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -60
+    },
+    {
+      "_id": "req_s_transferir",
+      "parentId": "fld_sucesso",
+      "_type": "request",
+      "name": "6. Transferir paciente",
+      "method": "POST",
+      "url": "{{ _.base_url }}/api/leitos/transferencias",
+      "body": {
+        "mimeType": "application/json",
+        "text": "{\n  \"cpf\": \"11144477735\",\n  \"leitoDestinoId\": 5\n}"
+      },
+      "headers": [
+        { "name": "Content-Type", "value": "application/json" }
+      ],
+      "metaSortKey": -50
+    },
+    {
+      "_id": "req_s_desocupar",
+      "parentId": "fld_sucesso",
+      "_type": "request",
+      "name": "7. Desocupar leito",
+      "method": "DELETE",
+      "url": "{{ _.base_url }}/api/leitos/1/ocupacao",
+      "body": {},
+      "headers": [],
+      "metaSortKey": -40
+    }
+  ]
+}

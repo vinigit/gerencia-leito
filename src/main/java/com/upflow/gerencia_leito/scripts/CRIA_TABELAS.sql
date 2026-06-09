@@ -1,0 +1,11 @@
+CREATE TABLE paciente (
+   id BIGSERIAL PRIMARY KEY,
+   nome VARCHAR(120) NOT NULL,
+   cpf CHAR(11) NOT NULL UNIQUE
+);
+
+CREATE TABLE leito (
+   id BIGSERIAL PRIMARY KEY,
+   codigo VARCHAR(20) NOT NULL UNIQUE,
+   paciente_id BIGINT UNIQUE REFERENCES paciente (id)
+);
