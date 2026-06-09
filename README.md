@@ -13,7 +13,7 @@ transferir e consultar a ocupação dos leitos.
 
 ## Pré-requisitos
 
-- JDK 21 instalado (`java -version`)
+- JDK 21
 - Docker + Docker Compose
 - O projeto usa o **Maven Wrapper** (`mvnw`/`mvnw.cmd`)
 
